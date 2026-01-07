@@ -1,0 +1,25 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{% set airplane_doc = frappe.get_doc("Airplane", doc.airplane) %}
+{% set airline_name = frappe.get_doc("Airline", airplane_doc.airline).name %}
+
+<div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+	<h1>{{ title |e }}</h1>
+	
+	<div style="margin: 20px 0;">
+		<p><strong>Airline:</strong> {{ airline_name |e }}</p>
+		<p><strong>Route:</strong> {{ doc.source_airport_code |e }} → {{ doc.destination_airport_code |e }}</p>
+		<p><strong>Date:</strong> {{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") |e }}</p>
+		<p><strong>Time:</strong> {{ doc.time_of_departure |e }}</p>
+		<p><strong>Duration:</strong> {{ frappe.format(doc.duration , {'fieldtype': 'Duration'}) |e }}</p>
+	</div>
+
+	<div style="margin-top: 30px;">
+		<a href="/ticket-booking-web-form/new?flight={{ doc.name |e }}" 
+		   style="display: inline-block; padding: 12px 30px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+			Book Flight
+		</a>
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% set airplane_doc = frappe.get_doc("Airplane", doc.airplane) %}
+{% set airline_name = frappe.get_doc("Airline", airplane_doc.airline).name %}
+
+<div style="background-color: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 10px 0;">
+	<div style="font-weight: bold; color: #333; margin-bottom: 10px; font-size: 16px;">{{ airline_name |e }}</div>
+	<div style="color: #666; margin-bottom: 10px; font-size: 14px;">{{ doc.source_airport_code |e }} → {{ doc.destination_airport_code |e }}</div>
+	<div style="color: #666; margin-bottom: 15px; font-size: 14px;">{{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") |e }} | {{ doc.time_of_departure |e }} | {{ frappe.format(doc.duration , {'fieldtype': 'Duration'}) |e }}</div>
+	<div>
+		<a href="/{{ doc.route |e }}" style="color: #007bff; text-decoration: underline; font-size: 14px;">View Flight</a>
+	</div>
+</div>

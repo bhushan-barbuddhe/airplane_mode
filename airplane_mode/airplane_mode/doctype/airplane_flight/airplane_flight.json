@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_guest_to_view": 1,
  "allow_rename": 1,
  "autoname": "format:{airplane}-{MM}-{YYYY}-{#####}",
  "creation": "2026-01-04 09:26:20.110815",
@@ -11,6 +12,8 @@
   "airplane",
   "column_break_bfuh",
   "status",
+  "is_published",
+  "route",
   "airport_details_section",
   "source_airport",
   "source_airport_code",
@@ -120,10 +123,23 @@
   {
    "fieldname": "column_break_bnit",
    "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Is Published?"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route"
   }
  ],
  "grid_page_length": 50,
+ "has_web_view": 1,
  "index_web_pages_for_search": 1,
+ "is_published_field": "is_published",
  "is_submittable": 1,
  "links": [
   {
@@ -131,7 +147,7 @@
    "link_fieldname": "flight"
   }
  ],
- "modified": "2026-01-04 10:07:09.339387",
+ "modified": "2026-01-05 13:55:59.711417",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Flight",
@@ -152,6 +168,7 @@
    "write": 1
   }
  ],
+ "route": "flights",
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
