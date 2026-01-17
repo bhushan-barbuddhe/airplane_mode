@@ -13,10 +13,33 @@ class AirplaneTicket(Document):
 			random_integer = random.randint(1, 99)
 			random_letter = random.choice(['A', 'B', 'C', 'D', 'E'])
 			self.seat = f"{random_integer}{random_letter}"
+		
+		self.check_flight_capacity()
 	
 	def validate(self):
 		self.remove_duplicate_add_ons()
 		self.calculate_total_amount()
+	
+	def check_flight_capacity(self):
+		"""Prevent ticket creation if flight capacity is exceeded."""
+		if not self.flight:
+			return
+		
+		flight = frappe.get_doc("Airplane Flight", self.flight)
+		
+		airplane = frappe.get_doc("Airplane", flight.airplane)
+		capacity = airplane.capacity or 0
+		
+		existing_tickets = frappe.db.count(
+			"Airplane Ticket",
+			filters={"flight": self.flight}
+		)
+		
+		if existing_tickets >= capacity:
+			frappe.throw(
+				f"Cannot create ticket. Flight capacity ({capacity} seats) has been reached. ",
+				title="Flight Capacity Exceeded"
+			)
 
 	def before_submit(self):
 		"""Prevent submission if status is not Boarded."""

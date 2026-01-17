@@ -3,9 +3,9 @@
 
 frappe.ui.form.on("Airplane Ticket", {
 	refresh(frm) {
-		frm.add_custom_button(__("Set Seat Number"), function() {
+		frm.add_custom_button(__("Assign Seat"), function() {
 			let d = new frappe.ui.Dialog({
-				title: __("Set Seat Number"),
+				title: __("Select Seat"),
 				fields: [
 					{
 						label: __("Seat Number"),
@@ -15,7 +15,7 @@ frappe.ui.form.on("Airplane Ticket", {
 						reqd: 1
 					}
 				],
-				primary_action_label: __("Set"),
+				primary_action_label: __("Assign"),
 				primary_action(values) {
 					frm.set_value("seat", values.seat);
 					d.hide();
@@ -23,6 +23,6 @@ frappe.ui.form.on("Airplane Ticket", {
 				}
 			});
 			d.show();
-		});
+		}, __("Actions"));
 	},
 });
