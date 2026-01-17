@@ -4,7 +4,7 @@
 import frappe
 import random
 from frappe.model.document import Document
-from frappe.utils import flt
+
 
 class AirplaneTicket(Document):
 	def before_insert(self):
@@ -44,9 +44,6 @@ class AirplaneTicket(Document):
 
 	def calculate_total_amount(self):
 		"""Calculate Total Amount = Flight Price + Sum of all add-on amounts"""
-		flight_price = flt(self.flight_price)
-		add_on_total = sum(
-			flt(add_on.amount)
-			for add_on in (self.add_ons or [])
-		)
+		flight_price = self.flight_price or 0
+		add_on_total = sum(add_on.amount or 0 for add_on in self.add_ons or [])
 		self.total_amount = flight_price + add_on_total
