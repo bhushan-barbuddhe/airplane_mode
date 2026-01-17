@@ -4,13 +4,11 @@
 frappe.ui.form.on("Airline", {
 	refresh(frm) {
 		if (frm.doc.website) {
-			frm.add_custom_button(__("View Website"), function() {
-				let website_url = frm.doc.website;
-				if (!website_url.match(/^https?:\/\//)) {
-					website_url = "http://" + website_url;
-				}
-				window.open(website_url, "_blank");
-			});
+			let website_url = frm.doc.website;
+			if (!website_url.match(/^https?:\/\//)) {
+				website_url = "http://" + website_url;
+			}
+			frm.add_web_link(website_url, __("View Website"));
 		}
 	},
 });
