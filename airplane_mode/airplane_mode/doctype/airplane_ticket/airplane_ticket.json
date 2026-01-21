@@ -13,6 +13,7 @@
   "column_break_zfmi",
   "flight",
   "seat",
+  "gate_number",
   "section_break_zwsh",
   "source_airport_code",
   "column_break_otak",
@@ -143,6 +144,11 @@
    "fieldtype": "Data",
    "label": "Seat",
    "read_only": 1
+  },
+  {
+   "fieldname": "gate_number",
+   "fieldtype": "Data",
+   "label": "Gate Number"
   },
   {
    "fieldname": "section_break_zwsh",
