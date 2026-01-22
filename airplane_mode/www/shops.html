@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Shops - Airport Shop Portal</title>
+	<link rel="stylesheet" href="/assets/airplane_mode/css/shop_portal.css">
+</head>
+<body>
+	<div class="container">
+		<header>
+			<h1>Available Shops</h1>
+		</header>
+		
+		<div class="shops-list">
+			{% set shops = frappe.get_all("Shop", filters={"status": "Available"}, fields=["name", "shop_name", "shop_number", "area", "rent_amount", "airport"], order_by="shop_name") %}
+			
+			{% if shops %}
+				{% for shop in shops %}
+					{% set airport_doc = frappe.get_doc("Airport", shop.airport) %}
+					<div class="shop-card">
+						<div class="shop-header">
+							<h2><a href="/shop-detail?name={{ shop.name |e }}">{{ shop.shop_name |e }}</a></h2>
+							<span class="shop-number">Shop #{{ shop.shop_number |e }}</span>
+						</div>
+						<div class="shop-details">
+							<p><strong>Airport:</strong> {{ airport_doc.name |e }} ({{ airport_doc.code |e }})</p>
+							<p><strong>Area:</strong> {{ shop.area |e }} sq ft</p>
+							<p><strong>Rent:</strong> {{ frappe.format_value(shop.rent_amount, {"fieldtype": "Currency"}) }}</p>
+						</div>
+						<div class="shop-actions">
+							<a href="/shop-detail?name={{ shop.name |e }}" class="btn btn-primary">View Details</a>
+						</div>
+					</div>
+				{% endfor %}
+			{% else %}
+				<div class="no-shops">
+					<p>No shops available at the moment.</p>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{ shop_doc.shop_name |e }} - Shop Details</title>
+	<link rel="stylesheet" href="/assets/airplane_mode/css/shop_portal.css">
+</head>
+<body>
+	{% if shop_doc %}
+		<div class="container">
+			<header>
+				<a href="/shops" class="back-link">← Back to Shops</a>
+				<h1>{{ shop_doc.shop_name |e }}</h1>
+			</header>
+			
+			<div class="shop-detail">
+				<div class="detail-section">
+					<h2>Shop Information</h2>
+					<div class="detail-grid">
+						<div class="detail-item">
+							<label>Shop Number:</label>
+							<span>{{ shop_doc.shop_number |e }}</span>
+						</div>
+						<div class="detail-item">
+							<label>Shop Name:</label>
+							<span>{{ shop_doc.shop_name |e }}</span>
+						</div>
+						<div class="detail-item">
+							<label>Airport:</label>
+							<span>{{ airport_doc.name |e }} ({{ airport_doc.code |e }})</span>
+						</div>
+						<div class="detail-item">
+							<label>Area:</label>
+							<span>{{ shop_doc.area |e }} sq ft</span>
+						</div>
+						<div class="detail-item">
+							<label>Rent Amount:</label>
+							<span>{{ frappe.format_value(shop_doc.rent_amount, {"fieldtype": "Currency"}) }}</span>
+						</div>
+						<div class="detail-item">
+							<label>Status:</label>
+							<span class="status-badge status-{{ shop_doc.status.lower() |e }}">{{ shop_doc.status |e }}</span>
+						</div>
+					</div>
+				</div>
+				
+				{% if shop_doc.contract_start_date and shop_doc.contract_expiry_date %}
+				<div class="detail-section">
+					<h2>Contract Information</h2>
+					<div class="detail-grid">
+						<div class="detail-item">
+							<label>Contract Start Date:</label>
+							<span>{{ frappe.format_value(shop_doc.contract_start_date, {"fieldtype": "Date"}) }}</span>
+						</div>
+						<div class="detail-item">
+							<label>Contract Expiry Date:</label>
+							<span>{{ frappe.format_value(shop_doc.contract_expiry_date, {"fieldtype": "Date"}) }}</span>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+				
+				{% if shop_doc.status == "Available" %}
+				<div class="detail-section">
+					<h2>Interested in Renting?</h2>
+					<p>Fill out the form below to express your interest in renting this shop.</p>
+					<a href="/shop-lead-form?shop={{ shop_doc.name |e }}" class="btn btn-primary btn-large">Submit Shop Lead</a>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+	{% else %}
+		<div class="container">
+			<div class="error-message">
+				<h2>Shop Not Found</h2>
+				<p>The shop you're looking for doesn't exist.</p>
+				<a href="/shops" class="btn btn-primary">Back to Shops</a>
+			</div>
+		</div>
+	{% endif %}
+</body>
+</html>

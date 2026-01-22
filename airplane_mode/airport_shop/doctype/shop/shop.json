@@ -13,6 +13,7 @@
   "column_break_shop1",
   "area",
   "shop_name",
+  "shop_type",
   "tenant_section",
   "tenant_name",
   "tenant_email",
@@ -123,6 +124,13 @@
    "fieldname": "contract_expiry_date",
    "fieldtype": "Date",
    "label": "Contract Expiry Date"
+  },
+  {
+   "fieldname": "shop_type",
+   "fieldtype": "Link",
+   "label": "Shop Type",
+   "link_filters": "[[\"Shop Type\",\"enabled\",\"=\",1]]",
+   "options": "Shop Type"
   }
  ],
  "grid_page_length": 50,
@@ -133,7 +141,7 @@
    "link_fieldname": "shop"
   }
  ],
- "modified": "2026-01-21 08:19:55.208644",
+ "modified": "2026-01-22 16:55:54.652726",
  "modified_by": "Administrator",
  "module": "Airport Shop",
  "name": "Shop",
