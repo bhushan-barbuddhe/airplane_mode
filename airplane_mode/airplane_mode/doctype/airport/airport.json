@@ -33,7 +33,12 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "links": [],
+ "links": [
+  {
+   "link_doctype": "Shop",
+   "link_fieldname": "airport"
+  }
+ ],
  "modified": "2026-01-17 19:38:48.764989",
  "modified_by": "Administrator",
  "module": "Airplane Mode",

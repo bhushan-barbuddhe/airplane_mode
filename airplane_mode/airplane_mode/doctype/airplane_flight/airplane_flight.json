@@ -25,6 +25,7 @@
   "duration",
   "column_break_bnit",
   "time_of_departure",
+  "gate_number",
   "crew_section",
   "crew_members"
  ],
