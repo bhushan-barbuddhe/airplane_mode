@@ -1,0 +1,28 @@
+meta {
+  name: Shops
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}document/Shop?fields=["*"]
+  body: none
+  auth: none
+}
+
+params:query {
+  fields: ["*"]
+}
+
+headers {
+  Authorization: token 9a71cc0f72163ac:03428cc586ea0b9
+}
+
+vars:pre-request {
+  base_url: http://frappeassignment.local:8000/api/v2/
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

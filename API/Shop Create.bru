@@ -1,0 +1,39 @@
+meta {
+  name: Shop Create
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}document/Shop
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: token 9a71cc0f72163ac:03428cc586ea0b9
+}
+
+body:json {
+  {
+        "shop_type": "Normal",
+        "tenant_email": null,
+        "area": 600.0,
+        "tenant_phone": null,
+        "shop_name": "Shop By API 2",
+        "shop_number": "589868",
+        "tenant_name": null,
+        "airport": "Babasaheb Ambedkar",
+        "contract_expiry_date":null,
+        "tenant_address": null
+    }
+}
+
+vars:pre-request {
+  base_url: http://frappeassignment.local:8000/api/v2/
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
