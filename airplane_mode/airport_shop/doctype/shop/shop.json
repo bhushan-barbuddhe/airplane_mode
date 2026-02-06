@@ -13,18 +13,7 @@
   "column_break_shop1",
   "area",
   "shop_name",
-  "shop_type",
-  "tenant_section",
-  "tenant_name",
-  "tenant_email",
-  "tenant_phone",
-  "column_break_tenant1",
-  "tenant_address",
-  "contract_section",
-  "rent_amount",
-  "contract_start_date",
-  "column_break_contract1",
-  "contract_expiry_date"
+  "shop_type"
  ],
  "fields": [
   {
@@ -73,59 +62,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "tenant_section",
-   "fieldtype": "Section Break",
-   "label": "Tenant Information"
-  },
-  {
-   "fieldname": "tenant_name",
-   "fieldtype": "Data",
-   "label": "Tenant Name"
-  },
-  {
-   "fieldname": "tenant_email",
-   "fieldtype": "Data",
-   "label": "Tenant Email"
-  },
-  {
-   "fieldname": "tenant_phone",
-   "fieldtype": "Data",
-   "label": "Tenant Phone"
-  },
-  {
-   "fieldname": "column_break_tenant1",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "tenant_address",
-   "fieldtype": "Small Text",
-   "label": "Tenant Address"
-  },
-  {
-   "fieldname": "contract_section",
-   "fieldtype": "Section Break",
-   "label": "Contract Details"
-  },
-  {
-   "fieldname": "rent_amount",
-   "fieldtype": "Currency",
-   "label": "Rent Amount"
-  },
-  {
-   "fieldname": "contract_start_date",
-   "fieldtype": "Date",
-   "label": "Contract Start Date"
-  },
-  {
-   "fieldname": "column_break_contract1",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "contract_expiry_date",
-   "fieldtype": "Date",
-   "label": "Contract Expiry Date"
-  },
-  {
    "fieldname": "shop_type",
    "fieldtype": "Link",
    "label": "Shop Type",
@@ -141,11 +77,11 @@
    "link_fieldname": "shop"
   }
  ],
- "modified": "2026-01-22 16:55:54.652726",
+ "modified": "2026-02-06 12:21:24.053136",
  "modified_by": "Administrator",
  "module": "Airport Shop",
  "name": "Shop",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
@@ -163,6 +99,7 @@
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],

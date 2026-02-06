@@ -5,6 +5,17 @@ app_description = "Assignment App"
 app_email = "bhushan.barbuddhe@dhwaniris.com"
 app_license = "mit"
 
+# Fixtures
+# --------
+fixtures = [
+	{
+		"doctype": "Shop Type",
+		"filters": [
+			["name", "in", ["Stall", "Walk-through", "Normal"]]
+		],
+	},
+]
+
 # Apps
 # ------------------
 
