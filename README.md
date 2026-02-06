@@ -1,6 +1,14 @@
 ### Airplane Mode
 
-Assignment App
+managing airlines, flights, tickets, and airport shops.
+
+### Default Data
+
+This app ships with default `Shop Type` records that are exported as fixtures:
+
+- Stall
+- Walk-through
+- Normal
 
 ### Installation
 
